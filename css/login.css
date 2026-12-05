@@ -1,0 +1,29 @@
+html{background:#000}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#020512;color:#fff;font-family:"Tilt Warp",sans-serif}
+h1,h2{font-family:"Rubik Vinyl",sans-serif;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #555;margin:0}
+
+
+header,footer{min-height:58px;border:1px solid #0b4a5a;box-sizing:border-box}
+header{display:flex;align-items:center;padding:6px}
+header img{max-height:46px;width:auto}
+
+
+.cuerpo{flex:1;display:flex;flex-wrap:wrap;margin:0}
+.fondo{background:url(../images/fondo.jpg) center/cover}
+
+
+.adelante{display:inline-flex;align-items:center;justify-content:space-between;width:200px;height:28px;padding:0 3px 0 20px;border:0;border-radius:20px;background:linear-gradient(#bbb,#555);color:#fff;font:22px "Rubik Vinyl",sans-serif;text-shadow:1px 1px 0 #000;cursor:pointer}
+.adelante span{display:flex;align-items:center;justify-content:center;width:50px;height:22px;border-radius:20px;background:linear-gradient(90deg,#1a0fd0,#4a1fb0)}
+.adelante svg{width:20px;fill:#fff}
+
+
+.login{flex-direction:column;align-items:center;padding:20px 10px}
+.login h1{font-size:clamp(2.2rem,8vw,3.2rem)}
+.login h2{font-family:"Tilt Warp",sans-serif;font-size:clamp(1.1rem,3vw,1.5rem);margin-bottom:5px}
+.login form{width:100%;max-width:490px}
+.input-field{margin:8px 0}
+.input-field input{height:46px !important;margin:0 !important;padding:14px 12px 0 !important;border:1px solid #ccc !important;border-radius:12px !important;box-sizing:border-box !important;color:#fff;font-size:13px}
+.input-field input:focus:not([readonly]){border-color:#6cf !important;box-shadow:none !important}
+.input-field label{top:5px !important;left:12px !important;font-size:9px !important;color:#ccc !important;transform:none !important}
+.ojo{position:absolute;right:14px;top:12px;width:20px;fill:#ccc}
+.centro{justify-content:center}
