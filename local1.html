@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="includes/materialize/css/materialize.min.css">
+    <link rel="stylesheet" href="css/local1.css">
+    <title>Local 1 - La opinion del barrio</title>
+</head>
+<body>
+
+<header class="barra-superior">
+    <img src="images/Logo.png" class="logo-chico" alt="La opinion del barrio">
+
+    <div class="buscador-wrap">
+        <input type="text" id="buscarLocal" class="buscador-input" placeholder="Buscar...">
+        <span class="lupa-icono" aria-hidden="true"></span>
+    </div>
+</header>
+
+<section class="Cuerpo">
+    <aside class="barra">
+        <a href="login.html" class="icono-link" title="Iniciar sesión">
+            <img src="images/Perfil.png" class="img-icono" alt="Perfil">
+        </a>
+        <a href="bienvenida.html" class="icono-link" title="Inicio">
+            <img src="images/home.png" class="img-icono" alt="Inicio">
+        </a>
+        <a href="#zona" class="icono-link" title="Comentarios">
+            <img src="images/comentarios.png" class="img-icono img-comentario" alt="Comentarios">
+        </a>
+    </aside>
+
+    <main class="fondo">
+        <h1 class="titulo-local">LOCAL 1</h1>
+
+        <div class="fila-info">
+            <p class="texto-local">
+                *En La Esquina del Sazón transformamos los antojos clásicos en una experiencia memorable. Aquí el fuego de la parrilla nunca se apaga y el aroma a especias frescas te da la bienvenida desde la cuadra anterior. Nos especializamos en tacos y cortes con marinados secretos de la casa, acompañados de salsas artesanales que van desde la suave picardía hasta el picante extremo. Rápido, abundante y preparado al momento: el verdadero sabor de barrio con calidad insuperable.*
+            </p>
+
+            <div class="ilustracion-local">
+                <img src="images/local1.png" alt="La Esquina del Sazón">
+            </div>
+        </div>
+
+        <div class="caja-escribir" id="cajaEscribir" style="display: none;">
+            <div class="estrellas-elegir" id="estrellasElegir">
+                <span data-v="1">★</span>
+                <span data-v="2">★</span>
+                <span data-v="3">★</span>
+                <span data-v="4">★</span>
+                <span data-v="5">★</span>
+            </div>
+            <textarea id="txt" class="input-opinion" placeholder="Escribe tu opinión..."></textarea>
+            <button type="button" id="btn" class="btn-enviar-opinion">PUBLICAR</button>
+        </div>
+
+        <div class="zona" id="zona">
+            <button type="button" id="btnAbrirComentario" class="tarjeta-comentario tarjeta-agregar">
+                AGREGAR COMENTARIO
+            </button>
+
+            <article class="tarjeta-comentario">
+                <div class="tarjeta-cabecera">
+                    <img src="images/Perfil.png" alt="Fulanito" class="avatar-tarjeta">
+                    <span class="nombre-usuario">FULANITO</span>
+                    <div class="estrellas-tarjeta">★★★★★</div>
+                </div>
+                <p class="texto-tarjeta">La neta le falta sazón, pero están chidas las vibras</p>
+            </article>
+
+            <article class="tarjeta-comentario">
+                <div class="tarjeta-cabecera">
+                    <img src="images/Perfil.png" alt="Fulanito" class="avatar-tarjeta">
+                    <span class="nombre-usuario">FULANITO</span>
+                    <div class="estrellas-tarjeta">★★★★★</div>
+                </div>
+                <p class="texto-tarjeta">Comida horrible, pero el ambiente esta chido</p>
+            </article>
+        </div>
+    </main>
+</section>
+<script>
+    const STORAGE_KEY = "opiniones_local1_v1";
+    const btnAbrir = document.getElementById("btnAbrirComentario");
+    const cajaEscribir = document.getElementById("cajaEscribir");
+    const estrellasEl = document.querySelectorAll("#estrellasElegir span");
+    const txtOpinion = document.getElementById("txt");
+    const btnPublicar = document.getElementById("btn");
+    const zona = document.getElementById("zona");
+    const buscarInput = document.getElementById("buscarLocal");
+
+    let calificacionActual = 5;
+
+    function pintarEstrellas(valor) {
+        estrellasEl.forEach((star) => {
+            const v = Number(star.dataset.v);
+            if (v <= valor) {
+                star.textContent = "★";
+                star.classList.add("activa");
+            } else {
+                star.textContent = "☆";
+                star.classList.remove("activa");
+            }
+        });
+    }
+
+    // Inicializar en 5 estrellas
+    pintarEstrellas(calificacionActual);
+
+    estrellasEl.forEach((star) => {
+        const valor = Number(star.dataset.v);
+
+        star.addEventListener("mouseenter", () => {
+            pintarEstrellas(valor);
+        });
+
+        star.addEventListener("click", () => {
+            calificacionActual = valor;
+            pintarEstrellas(calificacionActual);
+        });
+    });
+
+    const contenedorEstrellas = document.getElementById("estrellasElegir");
+    if (contenedorEstrellas) {
+        contenedorEstrellas.addEventListener("mouseleave", () => {
+            pintarEstrellas(calificacionActual);
+        });
+    }
+
+    if (btnAbrir && cajaEscribir) {
+        btnAbrir.addEventListener("click", () => {
+            const visible = cajaEscribir.style.display !== "none";
+            cajaEscribir.style.display = visible ? "none" : "flex";
+            if (!visible && txtOpinion) {
+                txtOpinion.focus();
+            }
+        });
+    }
+
+    function crearTarjetaComentario(opinion, esGuardada = true) {
+        const article = document.createElement("article");
+        article.className = "tarjeta-comentario";
+        if (esGuardada) {
+            article.dataset.dinamica = "1";
+        }
+
+        const estrellasTexto = "★".repeat(opinion.estrellas) + "☆".repeat(5 - opinion.estrellas);
+
+        const cabecera = document.createElement("div");
+        cabecera.className = "tarjeta-cabecera";
+
+        const avatar = document.createElement("img");
+        avatar.src = "images/Perfil.png";
+        avatar.alt = opinion.autor || "FULANITO";
+        avatar.className = "avatar-tarjeta";
+
+        const nombre = document.createElement("span");
+        nombre.className = "nombre-usuario";
+        nombre.textContent = opinion.autor || "FULANITO";
+
+        const estrellas = document.createElement("div");
+        estrellas.className = "estrellas-tarjeta";
+        estrellas.textContent = estrellasTexto;
+
+        const texto = document.createElement("p");
+        texto.className = "texto-tarjeta";
+        texto.textContent = opinion.texto;
+
+        cabecera.appendChild(avatar);
+        cabecera.appendChild(nombre);
+        cabecera.appendChild(estrellas);
+        article.appendChild(cabecera);
+        article.appendChild(texto);
+
+        return article;
+    }
+
+    function obtenerGuardadas() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function guardarOpiniones(lista) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+        } catch (e) {
+            console.error("No se pudo guardar en localStorage:", e);
+        }
+    }
+
+    function renderizarGuardadas() {
+        if (!zona) return;
+        zona.querySelectorAll('[data-dinamica="1"]').forEach((el) => el.remove());
+
+        const guardadas = obtenerGuardadas();
+        guardadas.forEach((op) => {
+            zona.appendChild(crearTarjetaComentario(op, true));
+        });
+    }
+
+    if (btnPublicar && txtOpinion) {
+        btnPublicar.addEventListener("click", () => {
+            const limpio = txtOpinion.value.trim();
+            if (!limpio) {
+                txtOpinion.focus();
+                return;
+            }
+
+            const nuevaOpinion = {
+                autor: "FULANITO",
+                estrellas: calificacionActual,
+                texto: limpio,
+                fecha: Date.now()
+            };
+
+            const guardadas = obtenerGuardadas();
+            guardadas.push(nuevaOpinion);
+            guardarOpiniones(guardadas);
+
+            renderizarGuardadas();
+
+            txtOpinion.value = "";
+            calificacionActual = 5;
+            pintarEstrellas(calificacionActual);
+            if (cajaEscribir) {
+                cajaEscribir.style.display = "none";
+            }
+        });
+    }
+
+    if (buscarInput && zona) {
+        buscarInput.addEventListener("input", () => {
+            const termino = buscarInput.value.trim().toLowerCase();
+            const tarjetas = zona.querySelectorAll("article.tarjeta-comentario");
+            tarjetas.forEach((card) => {
+                const contenido = card.textContent.toLowerCase();
+                card.style.display = (!termino || contenido.includes(termino)) ? "" : "none";
+            });
+        });
+    }
+
+    renderizarGuardadas();
+</script>
+</body>
+</html>
